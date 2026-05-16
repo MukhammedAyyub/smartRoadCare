@@ -1,0 +1,114 @@
+{
+  "name": "RoadReport",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short title of the report"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of the issue"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "pothole",
+        "crack",
+        "illegal_obstacle",
+        "traffic_sign",
+        "streetlight",
+        "flooding",
+        "other"
+      ],
+      "description": "Type of road issue"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "reported",
+        "verified",
+        "assigned",
+        "in_progress",
+        "resolved"
+      ],
+      "default": "reported"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "URL of uploaded photo"
+    },
+    "ai_analysis": {
+      "type": "string",
+      "description": "AI detection result from image"
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "address": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "tashkent",
+        "samarkand",
+        "bukhara",
+        "fergana",
+        "andijan",
+        "namangan",
+        "kashkadarya",
+        "surkhandarya",
+        "jizzakh",
+        "syrdarya",
+        "navoi",
+        "khorezm",
+        "karakalpakstan"
+      ],
+      "description": "Region in Uzbekistan"
+    },
+    "report_count": {
+      "type": "number",
+      "default": 1,
+      "description": "Number of duplicate reports merged"
+    },
+    "merged_report_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs of merged duplicate reports"
+    },
+    "assigned_team": {
+      "type": "string"
+    },
+    "repair_notes": {
+      "type": "string"
+    },
+    "reporter_email": {
+      "type": "string"
+    },
+    "points_awarded": {
+      "type": "number",
+      "default": 10
+    }
+  },
+  "required": [
+    "category",
+    "latitude",
+    "longitude"
+  ]
+}

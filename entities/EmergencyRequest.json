@@ -1,0 +1,73 @@
+{
+  "name": "EmergencyRequest",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "tire_repair",
+        "towing",
+        "locked_car",
+        "fuel_delivery",
+        "accident",
+        "other"
+      ],
+      "description": "Type of emergency assistance"
+    },
+    "description": {
+      "type": "string"
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "address": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "tashkent",
+        "samarkand",
+        "bukhara",
+        "fergana",
+        "andijan",
+        "namangan",
+        "kashkadarya",
+        "surkhandarya",
+        "jizzakh",
+        "syrdarya",
+        "navoi",
+        "khorezm",
+        "karakalpakstan"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "dispatched",
+        "en_route",
+        "resolved",
+        "cancelled"
+      ],
+      "default": "pending"
+    },
+    "requester_email": {
+      "type": "string"
+    },
+    "requester_phone": {
+      "type": "string"
+    },
+    "assigned_provider": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "latitude",
+    "longitude"
+  ]
+}
